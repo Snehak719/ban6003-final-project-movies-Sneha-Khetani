@@ -1,0 +1,14 @@
+check,count
+Movies in original base table,9082
+Rows in preliminary ABT,9082
+Distinct movieId values,9082
+Duplicate movieId values,0
+Missing movieId keys,0
+Movies missing rating summary,57
+Movies eligible for target (>=20 ratings),1300
+Target undefined (ineligible movies),7782
+Movies with missing director,24
+Movies with missing cast,90
+Movies with missing keywords,761
+Movies with unavailable budget,4443
+Movies with unavailable runtime,20
