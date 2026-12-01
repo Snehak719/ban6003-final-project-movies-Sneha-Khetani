@@ -1,0 +1,41 @@
+column_name,data_type,description,source,transformation,notes,missing_count,missing_percent
+movieId,int64,Unique movie identifier,links.csv,Joined movie ID,Primary key,0,0.0
+tmdbId,int64,TMDB movie identifier,movies_metadata.csv,Matched TMDB ID,Join key,0,0.0
+imdb_id,str,IMDb identifier,movies_metadata.csv,Retained identifier,Join key,0,0.0
+title,str,Movie title,movies_metadata.csv,Retained,Titles may repeat,0,0.0
+original_title,str,Original movie title,movies_metadata.csv,Retained,Titles may repeat,0,0.0
+original_language,string,Original language code,movies_metadata.csv,Cleaned text,Categorical,0,0.0
+release_date,datetime64[us],Movie release date,movies_metadata.csv,Converted to datetime,Historical date,0,0.0
+runtime,float64,Original runtime in minutes,movies_metadata.csv,Numeric conversion,Zero may indicate missing,0,0.0
+budget,int64,Reported production budget,movies_metadata.csv,Numeric conversion,Zero may indicate missing,0,0.0
+revenue,float64,Reported movie revenue,movies_metadata.csv,Numeric conversion,Post-release information,0,0.0
+popularity,float64,TMDB popularity score,movies_metadata.csv,Numeric conversion,Potential leakage,0,0.0
+vote_average,float64,TMDB average rating,movies_metadata.csv,Numeric conversion,Potential leakage,0,0.0
+vote_count,float64,Number of TMDB votes,movies_metadata.csv,Numeric conversion,Potential leakage,0,0.0
+genres,str,Original movie genres,movies_metadata.csv,Retained,Nested data,0,0.0
+production_companies,str,Production companies,movies_metadata.csv,Retained,Nested data,0,0.0
+production_countries,str,Production countries,movies_metadata.csv,Retained,Nested data,0,0.0
+adult,bool,Adult movie indicator,movies_metadata.csv,Boolean conversion,Limited variation,0,0.0
+status,string,Movie release status,movies_metadata.csv,Cleaned text,Missing values possible,2,0.02
+genres_list,str,Parsed movie genres,movies_metadata.csv,Extracted genre names,Multiple genres possible,35,0.39
+primary_genre,string,Primary movie genre,movies_metadata.csv,Selected primary genre,Categorical feature,35,0.39
+release_year,Int64,Movie release year,movies_metadata.csv,Extracted from release date,Candidate feature,0,0.0
+runtime_clean,float64,Cleaned runtime in minutes,movies_metadata.csv,Zero runtime treated as missing,Candidate feature,20,0.22
+budget_clean,float64,Cleaned production budget,movies_metadata.csv,Zero budget treated as missing,High missingness,4443,48.92
+revenue_clean,float64,Cleaned movie revenue,movies_metadata.csv,Zero revenue treated as missing,Exclude from pre-release modeling,4322,47.59
+user_rating_mean,float64,Average user rating,ratings.csv,Mean rating by movie,Regression target,57,0.63
+user_rating_count,float64,Number of user ratings,ratings.csv,Count by movie,Eligibility filter only,57,0.63
+user_rating_std,float64,Variation in user ratings,ratings.csv,Standard deviation by movie,Potential leakage,3099,34.12
+distinct_rating_users,float64,Number of unique reviewers,ratings.csv,Distinct user count,Post-release information,57,0.63
+first_rating_date,datetime64[us],Earliest user rating date,ratings.csv,Minimum rating timestamp,Post-release information,57,0.63
+last_rating_date,datetime64[us],Latest user rating date,ratings.csv,Maximum rating timestamp,Post-release information,57,0.63
+link_tmdb_id,float64,Linked TMDB identifier,links.csv,Retained linked ID,Join validation,0,0.0
+link_imdb_id,int64,Linked IMDb identifier,links.csv,Retained linked ID,Join validation,0,0.0
+director,string,Movie director,Credits data,Extracted director name,High-cardinality category,24,0.26
+top_cast,string,Leading cast members,Credits data,Extracted cast names,Multiple actors possible,90,0.99
+keywords_list,string,Movie keywords,Keywords data,Extracted keyword names,Missing values possible,761,8.38
+has_revenue,Int64,Revenue availability indicator,movies_metadata.csv,Derived from revenue availability,Potential leakage,0,0.0
+has_director,Int64,Director availability indicator,Credits data,Derived from director availability,Completeness indicator,0,0.0
+keyword_count,int64,Number of movie keywords,Keywords data,Count of extracted keywords,Depends on metadata coverage,0,0.0
+rating_target_eligible,bool,Rating eligibility indicator,ratings.csv,At least 20 ratings,Filtering only,0,0.0
+high_user_rating,Int64,High user rating classification,ratings.csv,Derived from rating threshold,Alternative target; exclude from predictors,7782,85.69
